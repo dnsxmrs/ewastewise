@@ -93,4 +93,4 @@ Issues and pull requests are welcome at <https://github.com/dnsxmrs/ewastewise/i
 
 ## License
 
-No license has been declared yet, so all rights are reserved by default. Add a `LICENSE` file and update this section.
+[MIT](LICENSE) © 2025 dnsxmrs
