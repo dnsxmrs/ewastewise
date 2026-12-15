@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# E-WasteWise
 
-## Getting Started
+[![standard-readme compliant](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg?style=flat-square)](https://github.com/RichardLitt/standard-readme)
 
-First, run the development server:
+> An informational site about e-waste management and recycling in the Philippines.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+E-WasteWise explains why e-waste is a problem, shows where to drop it off, and lets visitors estimate the impact of recycling and pledge to do it. It is a single-page Next.js app deployed on Vercel at <https://ewastewise.vercel.app>.
+
+## Table of Contents
+
+- [Background](#background)
+- [Install](#install)
+- [Usage](#usage)
+- [Configuration](#configuration)
+- [SEO and Google Search Console](#seo-and-google-search-console)
+- [Security](#security)
+- [Maintainers](#maintainers)
+- [Contributing](#contributing)
+- [License](#license)
+
+## Background
+
+The site is organised as snap-scrolling sections:
+
+- **Home**: hero and the case for responsible disposal.
+- **About**: UTAUT-based visualisation dashboard.
+- **Education**: the education hub.
+- **Tools**: environmental impact calculator and quiz.
+- **Locator**: Leaflet map of collection points with search, category filters and OSRM road routing.
+- **Community**: e-waste pledge, stored in a Neon Postgres database.
+
+Built with Next.js 16 (App Router), React 19, Tailwind CSS 4, Framer Motion, Leaflet and `@neondatabase/serverless`.
+
+## Install
+
+Requires Node.js 20 or later.
+
+```sh
+git clone https://github.com/dnsxmrs/ewastewise.git
+cd ewastewise
+npm install
+cp .env.example .env
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Fill in the values in `.env`. See [Configuration](#configuration).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+npm run dev     # development server at http://localhost:3000
+npm run build   # production build
+npm run start   # serve the production build
+npm run lint    # ESLint
+```
 
-## Learn More
+## Configuration
 
-To learn more about Next.js, take a look at the following resources:
+All variables are listed in [`.env.example`](.env.example).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `DATABASE_URL` | Yes | Neon Postgres connection string (server only). |
+| `NEXT_PUBLIC_SITE_URL` | No | Canonical site URL for metadata, `robots.txt` and the sitemap. Defaults to `https://ewastewise.vercel.app`. |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | No | Google Search Console verification token. |
+| `NEXT_PUBLIC_CARTO_API_KEY` | Yes | CARTO basemap API key for the Locator map tiles. |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Map tiles
 
-## Deploy on Vercel
+The Locator loads CARTO Dark Matter raster tiles. CARTO requires a free API key, sent as `?key=`; get one at <https://carto.com/basemaps/apikey/>. Without it, tiles show an "API KEY REQUIRED" watermark.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`NEXT_PUBLIC_*` values are bundled into client code, so the key is visible to anyone who opens the site's network tab. Treat it as a public identifier, not a secret.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## SEO and Google Search Console
+
+The app serves metadata (title, description, canonical URL, Open Graph, Twitter card), JSON-LD, `/robots.txt` and `/sitemap.xml`.
+
+1. In [Search Console](https://search.google.com/search-console), add a **URL prefix** property for your site URL.
+2. Choose **HTML tag** verification and copy the `content` value of the meta tag.
+3. Set it as `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` in Vercel (Project Settings, Environment Variables) and redeploy.
+4. Click **Verify** in Search Console.
+5. Under **Sitemaps**, submit `sitemap.xml`.
+6. Under **URL Inspection**, inspect the home page and click **Request indexing**.
+
+## Security
+
+Do not commit `.env`. Keep `DATABASE_URL` server-side only. Report vulnerabilities by opening a private security advisory on the GitHub repository.
+
+## Maintainers
+
+[@dnsxmrs](https://github.com/dnsxmrs)
+
+## Contributing
+
+Issues and pull requests are welcome at <https://github.com/dnsxmrs/ewastewise/issues>. Run `npm run lint` and `npm run build` before submitting.
+
+## License
+
+No license has been declared yet, so all rights are reserved by default. Add a `LICENSE` file and update this section.
