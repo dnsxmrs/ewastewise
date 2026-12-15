@@ -7,6 +7,7 @@ import EducationHub from "@/components/EducationHub";
 import InteractiveTools from "@/components/InteractiveTools";
 import Locator from "@/components/Locator";
 import Community from "@/components/Community";
+import Footer from "@/components/Footer";
 
 const SECTIONS = [
   { id: 'Home' },
@@ -15,6 +16,7 @@ const SECTIONS = [
   { id: 'Tools' },
   { id: 'Locator' },
   { id: 'Community' },
+  { id: 'Footer' },
 ]
 
 export default function HomeClient() {
@@ -92,6 +94,10 @@ export default function HomeClient() {
       </div>
       <div id="Community" className="w-full h-screen snap-start snap-always">
         <Community />
+      </div>
+
+      <div id="Footer" className="w-full snap-start snap-always">
+        <Footer />
       </div>
 
       {/* Side Navigation Dots */}
