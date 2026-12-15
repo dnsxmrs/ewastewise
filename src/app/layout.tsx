@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bebas_Neue, DM_Sans, Space_Mono } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
+import ConsentBanner from "@/components/ConsentBanner";
 // import DevelopmentNotice from "@/components/DevelopmentNotice";
 
 const dmSans = DM_Sans({
@@ -108,6 +109,7 @@ export default function RootLayout({
         />
         {/* <DevelopmentNotice /> */}
         {children}
+        <ConsentBanner />
       </body>
     </html>
   );
