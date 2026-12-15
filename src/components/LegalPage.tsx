@@ -38,7 +38,7 @@ export default function LegalPage({ eyebrow, title, intro, sections }: LegalPage
 
         <nav aria-label="On this page" className="mb-12 border border-white/[0.06] rounded-2xl p-5 bg-white/[0.01]">
           <p className="font-tech text-[9px] uppercase tracking-wider text-white/40 mb-3">Contents</p>
-          <ol className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 font-body text-sm text-white/60 list-decimal list-inside">
+          <ol className="flex flex-col gap-1.5 font-body text-sm text-white/60 list-decimal list-inside">
             {sections.map((s, i) => (
               <li key={s.heading}>
                 <a href={`#section-${i + 1}`} className="hover:text-[#4ADE80] transition-colors">
