@@ -312,10 +312,17 @@ const Locator: React.FC = () => {
       }).setView(userLocation, 11)
       mapInstanceRef.current = map
 
-      // Dark theme CartoDB layer
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      // Dark basemap. Uses MapTiler (keyed) when a key is configured,
+      // otherwise falls back to the keyless CARTO tiles (local dev only).
+      const cartoKey = process.env.NEXT_PUBLIC_CARTO_API_KEY
+      if (!cartoKey) {
+        console.warn('NEXT_PUBLIC_CARTO_API_KEY is not set; CARTO tiles will show an "API key required" watermark.')
+      }
+      const keyParam = cartoKey ? `?key=${encodeURIComponent(cartoKey)}` : ''
+      L.tileLayer(`https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png${keyParam}`, {
         attribution:
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        subdomains: 'abcd',
         maxZoom: 20
       }).addTo(map)
 
