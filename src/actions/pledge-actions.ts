@@ -94,6 +94,13 @@ export async function createPledgeAction(prevState: ActionState | null, formData
   const pledge_type = formData.get('pledge_type') as string;
   const comment = formData.get('comment') as string;
 
+  if (formData.get('consent') !== 'on') {
+    return {
+      success: false,
+      error: 'You must agree to the Privacy Policy and Terms to submit a pledge'
+    };
+  }
+
   if (!name || !city || !pledge_type) {
     return {
       success: false,
