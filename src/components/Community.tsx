@@ -20,6 +20,7 @@ const Community: React.FC = () => {
   const [city, setCity] = useState('')
   const [selectedPledge, setSelectedPledge] = useState(PLEDGE_TYPES[0].label)
   const [comment, setComment] = useState('')
+  const [consent, setConsent] = useState(false)
 
   // Fetch stats on client mount
   useEffect(() => {
@@ -57,6 +58,7 @@ const Community: React.FC = () => {
         setName('')
         setCity('')
         setComment('')
+        setConsent(false)
         setSelectedPledge(PLEDGE_TYPES[0].label)
       }
       return result
@@ -208,9 +210,32 @@ const Community: React.FC = () => {
                   />
                 </div>
 
+                {/* Consent */}
+                <label className="flex items-start gap-2.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="consent"
+                    required
+                    checked={consent}
+                    onChange={e => setConsent(e.target.checked)}
+                    className="mt-0.5 accent-[#F59E0B] cursor-pointer"
+                  />
+                  <span className="font-body text-[11px] text-white/50 leading-relaxed">
+                    I agree to the{' '}
+                    <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-[#F59E0B] hover:underline">
+                      Privacy Policy
+                    </a>{' '}
+                    and{' '}
+                    <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-[#F59E0B] hover:underline">
+                      Terms
+                    </a>
+                    , and consent to my name, city and note being stored.
+                  </span>
+                </label>
+
                 <button
                   type="submit"
-                  disabled={isPending}
+                  disabled={isPending || !consent}
                   className="w-full py-3 bg-[#F59E0B] text-[#080C10] hover:bg-[#F59E0B]/85 rounded-xl font-body font-semibold text-xs transition-colors duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isPending ? 'Registering...' : 'Sign E-Waste Pledge'}
