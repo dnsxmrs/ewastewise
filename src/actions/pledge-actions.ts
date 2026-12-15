@@ -135,7 +135,7 @@ export async function createPledgeAction(prevState: ActionState | null, formData
     console.error('Error creating pledge:', error);
     return {
       success: false,
-      error: error instanceof Error ? error.message : 'Failed to submit pledge'
+      error: 'Could not submit your pledge right now. Please try again later.'
     };
   }
 }
