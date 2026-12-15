@@ -1,7 +1,5 @@
 # E-WasteWise
 
-[![standard-readme compliant](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg?style=flat-square)](https://github.com/RichardLitt/standard-readme)
-
 > An informational site about e-waste management and recycling in the Philippines.
 
 E-WasteWise explains why e-waste is a problem, shows where to drop it off, and lets visitors estimate the impact of recycling and pledge to do it. It is a single-page Next.js app deployed on Vercel at <https://ewastewise.vercel.app>.
